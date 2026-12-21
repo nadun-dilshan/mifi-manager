@@ -41,7 +41,9 @@ hotspot's Wi-Fi.
 
 - **Wi-Fi hotspot**: turn it on or off, change the name, password, security, channel and
   visibility. **Share Wi-Fi** shows a QR code guests can scan to join.
-- **Mobile network**: network mode (auto, 4G only, 3G only), SIM slot, USB tethering.
+- **Mobile network**: live SIM status, operator, IMSI and ICCID, a local history of SIM status
+  changes, network mode (auto, 4G only, 3G only), SIM slot, USB tethering, and confirmed
+  step-by-step recovery actions.
 - **APN**: switch between the stored access points or add a new one.
 - **Connection check**: the addresses the router uses to detect a dropped link.
 - **LAN & DHCP**: router address, subnet mask, DHCP range and lease time.
@@ -191,6 +193,9 @@ release; that only happens when a pull request is merged into `main`.
   the router's button or over USB.
 - **Firmware upgrade** and **IMEI rewrite** exist in the router's API but are deliberately not
   included: the first can brick the device, and changing an IMEI is illegal in many countries.
+- **SIM recovery cannot fix hardware or firmware faults.** It can only try available SIM-slot and
+  network-mode settings, then a confirmed router restart. SIM status history is stored on the
+  phone and is recorded while the Mobile network screen is open.
 - **APNs cannot be deleted**: the router's API has no command for it.
 - **No per-device blocking, data-usage counters, SMS or port forwarding**: the router's API
   has no commands for them.

@@ -72,6 +72,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Create or link the Expo project
+        run: eas init --account rewind212 --non-interactive
+
+      - name: Save the Expo project link
+        run: |
+          if ! git diff --quiet -- app.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add app.json
+            git commit -m "Link fork to EAS project"
+            git push origin HEAD:main
+          fi
+
       # Fail here, before a cloud build is spent, if the code does not type-check.
       - name: Type-check
         run: npx tsc --noEmit
